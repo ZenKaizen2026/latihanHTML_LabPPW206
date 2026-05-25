@@ -1,0 +1,211 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 10px;
+    background: #ecf0f1; /* Warna latar belakang lebih lembut */
+    line-height: 1.6;
+}
+
+/* Mengubah div.header menjadi elemen semantik header */
+header {
+    padding: 30px;
+    text-align: center;
+    background: #2c3e50;
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+header h1 {
+    font-size: 40px;
+    color: #f1c40f;
+    margin-bottom: 5px;
+}
+
+header h4 {
+    margin-top: 0;
+    font-weight: 400;
+}
+
+/* Mengubah div.topnav menjadi elemen semantik nav */
+nav {
+    overflow: hidden;
+    background-color: #34495e;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+nav a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #f1c40f;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #f9f9f9;
+}
+
+li a {
+    display: block;
+    color: #000;
+    padding: 10px 16px;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+}
+
+li a:hover {
+    background-color: #3498db;
+    color: white;
+}
+
+/* Menggunakan aside untuk kolom kiri dan kanan, main untuk tengah */
+.leftcolumn {
+    float: left;
+    width: 25%;
+    padding-right: 15px;
+}
+
+.middlecolumn{
+    float: left;
+    width: 50%;
+} 
+
+.rightcolumn{
+    float: right;
+    width: 25%;
+    padding-left: 15px;
+}
+
+.fakeimg {
+    background-color: #aaa;
+    width: 100%;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.row::after{
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Mengubah div.footer menjadi elemen semantik footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #bdc3c7;
+    color: #2c3e50;
+    margin-top: 20px;
+    border-radius: 0 0 8px 8px;
+}
+
+.kotak {
+    width: 100%;
+    padding: 15px;
+    border: 3px dashed #3498db;
+    background-color: #e8f4f8;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* --- STYLING KHUSUS UNTUK FORM --- */
+.contact-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input[type="file"] {
+    padding: 5px 0;
+}
+
+.btn-submit, .btn-reset {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.btn-submit {
+    background-color: #2ecc71;
+}
+
+.btn-submit:hover {
+    background-color: #27ae60;
+}
+
+.btn-reset {
+    background-color: #e74c3c;
+}
+
+.btn-reset:hover {
+    background-color: #c0392b;
+}
+
+/* Responsif untuk layar kecil */
+@media screen and (max-width: 800px){
+    .leftcolumn, .middlecolumn, .rightcolumn {
+        width: 100%;
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    nav a {
+        float: none;
+        width: 100%;
+    }
+}

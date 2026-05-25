@@ -1,0 +1,74 @@
+/* ==========================================
+   Custom CSS - Workshop Web Dev
+   ========================================== */
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #f8f9fa;
+  overflow-x: hidden;
+}
+
+/* Kustomisasi Navbar */
+#mainNavbar {
+  backdrop-filter: blur(10px);
+  background-color: rgba(
+    13,
+    110,
+    253,
+    0.95
+  ) !important; /* Biru dengan sedikit transparansi */
+  transition: all 0.3s ease;
+}
+
+/* Pengaturan Tinggi Carousel */
+.carousel-item {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Slide 1: Gradient Biru Gelap */
+.slide-1 {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* Slide 2: Gradient Ungu */
+.slide-2 {
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+/* Slide 3: Gradient Hijau */
+.slide-3 {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+/* Slide 3: Gradient Merah-Orange */
+.slide-4 {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+/* Variasi Ketebalan Font */
+.fw-black {
+  font-weight: 800;
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Efek Animasi Tombol saat Diarahkan Kursor */
+.btn {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Perbaikan Jarak Form Pendaftaran */
+#daftar {
+  background-color: #ffffff;
+}

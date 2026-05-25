@@ -1,0 +1,30 @@
+/*Nama : Muhammad Rifky Putra Asisyaefi*/
+/*NIM : 25.12.3442*/
+/*Praktikum : 6*/
+
+body {
+    background-image: url(image/242.jpg);
+    background-repeat: repeat;
+    background-position: left top;
+    background-attachment: fixed;
+    font-family: georgia, "Times New Roman",Times, serif;
+}
+
+h1 {
+    background-color: paleturquoise;
+    text-align: center;
+    color: white;
+    padding: 10px;
+    border-radius: 25px;
+}
+h2 {
+    margin-left: 20px;
+    color: goldenrod;
+    font-size: 34px;
+}
+li {
+    margin-left: 50px;
+    color: black;
+    font-size: 24px;
+    line-height: 1.5;
+}

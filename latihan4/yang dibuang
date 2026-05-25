@@ -1,0 +1,18 @@
+ E-mail <input type="email" name="email"> <br><br>
+        Alamat <input type="alamat" cols="50" rows="3"></textarea><br><br>
+        Tanggal Lahir <input type="date" name="tanggallahir"/> <br><br>
+        Tanggal Waktu <input type="datetime-local" name="birthdaytime"><br><br>
+        Foto <input type="file" name="foto" accept="image/*"><br><br>
+        Warna Identitas : <input type="color" name="favcolor" value="#ff0000"><br><br>
+        Nama MataKuliah : <input type="text" name="MataKuliah" readonly><br><br>
+        Nama Dosen : <input type="text" name="Dosen" disabled> <br><br>
+        <p>Agama : <select name="agama">
+            <option value="pilih" selected>-Pilih Agama-</option>
+            <option value="islam">islam</option>
+            <option value="islam">Kristen</option>
+            <option value="islam">Katolik</option>
+            <option value="islam">Hindu</option>
+            <option value="islam">Buddha</option>
+            <option value="islam">Kong Hu Cu</option>
+        </select>
+        </p>

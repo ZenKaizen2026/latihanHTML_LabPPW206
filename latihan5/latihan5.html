@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Layout dan CSS</title>
+    <link rel="stylesheet" href="stylelayout.css" />
+</head>
+<body>
+    
+    <div class="header">
+        <h1>Hallo ini Website Pertamaku</h1>
+        <h4>Praktikum Pertemuan 4 - CSS Layout</h4>
+    </div>
+
+    <div class="topnav">
+        <a href="#">Home</a>
+        <a href="#">Product</a>
+        <a href="#">Contact Us</a>
+        <a href="#" style="float : right">Login</a>
+    </div>
+    
+    <div class="row">
+        <div class="leftcolumn">
+            <div class="card">
+                <h2>Your Link</h2>
+                <ul>
+                    <li><a href="#">Link 1</a></li>
+                    <li><a href="#">Link 2</a></li>
+                    <li><a href="#">Link 3</a></li>
+                    <li><a href="#">Link 4</a></li>
+                </ul>
+            </div>
+          </div>
+          
+          <div class="middlecolumn">
+            <div class="card">
+                <h2>TITLE HEADING</h2>
+                <h5>Title Description, 31 March, 2022</h5>
+                <div class="fakeimg" style="height: 100px;">Image</div>
+                <p>Some Text ..</p>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas urna orci, 
+                    rhoncus ultricies nisi nec, vestibulum mattis ante. 
+                    Quisque nisl enim, mollis id imperdiet ut, imperdiet at libero. 
+                    Cras ultricies enim quis tempor commodo. Morbi euismod tellus nunc.
+                    Pellentesque scelerisque tortor in eros facilisis facilisis. Cras porta velit tincidunt nulla bibendum, 
+                    eu pharetra dui imperdiet. Proin at ullamcorper velit.
+                    Suspendisse potenti. 
+                </p>
+            </div>
+            <div class="row">
+                <div class="gallery">
+                    <a target="_blank" href="picture/cat.jpg">
+                        <img
+                            src="picture/cat.jpg"
+                            alt="Cinque Terre"
+                            height="400"
+                            width="800"
+                        />
+                    </a>    
+                    <div class="desc">Add a Description of the image here</div>
+                </div>
+                <div class="gallery">
+                    <a target="_blank" href="picture/cat.jpg">
+                    <img
+                    src="picture/cat.jpg"
+                    alt="Cinque Terre"
+                    width="600"
+                    height="400"
+                />
+            </a>    
+            <div class="desc">Add a Description of the image here</div> 
+            </div>  
+            <div class="gallery">
+                <a target="_blank" href="picture/cat.jpg">
+                <img
+                src="picture/cat.jpg"
+                alt="Cinque Terre"
+                width="600"
+                height="400"
+            />
+            </a>    
+            <div class="desc">Add a Description of the image here</div> 
+            </div>
+        </div>
+    </div>
+    
+    <div class="rightcolumn">
+        <div class="card">
+            <h2>About Me</h2>
+            <div class="fakeimg" style="height: 200px;">image</div>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas urna orci, 
+                rhoncus ultricies nisi nec, vestibulum mattis ante. 
+                Quisque nisl enim, mollis id imperdiet ut, imperdiet at libero. 
+                Cras ultricies enim quis tempor commodo. Morbi euismod tellus nunc.
+                Pellentesque scelerisque tortor in eros facilisis facilisis. Cras porta velit tincidunt nulla bibendum, 
+                eu pharetra dui imperdiet. Proin at ullamcorper velit.
+                Suspendisse potenti.
+            </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="kotak">
+        kotak ini menggunakan Box Model, yang diatur outer, margin, border, padding dan contentnya
+        . Cek class kotak pada css
+    </div>
+
+    <div class="footer">
+        <h2>Footer</h2>
+    </div>
+</body>
+</html>

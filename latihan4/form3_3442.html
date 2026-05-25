@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        input [type="text"],select,input[type="range"], input[type="file"]{
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        input [type="submit"], input [type="reset"]{
+            background-color: aquamarine;
+            color: azure;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background-color: aquamarine;
+        }
+    </style>
+</head>
+<body>
+    <legend align="center"><p>Formulir Pendaftaran<br>
+        Anggota UKM UNIVERSITAS AMIKOM YOGYAKARTA<br>
+    </p></legend>
+    <fieldset>
+    <form action="#" method="POST" target="_blank">
+        Nama Lengkap : <input type="text" name="nama" placeholder="nama anda..."> <br><br>
+        NIM <input type="text" name="nim" size="10" placeholder="nim anda..."> <br> <br>
+        <p>Prodi : <select name="agama" size="4">
+            <option value="pilih" selected>-Pilih Agama-</option>
+            <option value="islam">Sistem Informasi</option>
+            <option value="islam">Informatika</option>
+            <option value="islam">Teknik Komputer</option>
+            <option value="islam">Teknik Informasi</option>
+        </select>
+        </p>
+        <p>Jenis Kelamin
+            <input type="radio" name="jeniskelamin" value="p" checked> Pria
+            <input type="radio" name="jeniskelamin" value="w" checked> Wanita
+        </p>
+        <p>Kemampuan Bahasa Inggris (range 1-10) <br>
+            <label for="points">Points (between 0 and 10):</label>
+            <span>1</span>
+            <input type="range" id="points" name="points" min="0" max="10" oninput="display.value = this.value">
+            <span>10</span><br>
+            <output id="display">1</output>
+        </p>
+        <p>UKM yang diminati<br><br>
+            <input type="checkbox" name="ukm1" value="koma"> KOMA<br><br>
+            <input type="checkbox" name="ukm2" value="amo"> AMO<br><br>
+            <input type="checkbox" name="ukm3" value="mayapala"> Mayapala<br><br>
+        </p>
+        <p>Foto Close Up : <br><br>
+            <fieldset>
+            Foto <input type="file" name="foto" accept="image/*" placeholder="nama anda..."><br><br>
+        </fieldset>
+        </p>
+        <input type="reset" value="RESET">
+        <input type="submit" value="SUBMIT">
+        
+    </form>
+</fieldset>
+</body>
+</html>

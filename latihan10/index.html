@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kabar Jogja</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body>
+    <!-- Navigasi -->
+    <header data-bs-theme="dark">
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Kabar Jogja</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Politik</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Olahraga</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Kesehatan</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Musik</a></li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Kategori Lain
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Teknologi</a></li>
+                  <li><a class="dropdown-item" href="#">Otomotif</a></li>
+                </ul>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Cari Berita"
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-light" type="submit">Cari</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <!-- pt-5 ditambahkan agar konten tidak tertutup oleh navbar yang fixed-top -->
+    <main class="container mt-5 pt-5">
+      <div class="row g-4">
+        <!-- Sisi Kiri (Kolom Utama 8 Bagian) -->
+        <div class="col-lg-8">
+          <!-- Carousel Berita Utama -->
+          <div
+            id="carouselExampleCaptions"
+            class="carousel slide"
+            data-bs-ride="carousel"
+          >
+            <div class="carousel-indicators">
+              <button
+                type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+
+            <div class="carousel-inner rounded shadow-sm">
+              <!-- Slide 1 -->
+              <div class="carousel-item active">
+                <!-- Utility ratio 16x9 dan object-fit-cover agar gambar konsisten -->
+                <div class="ratio ratio-16x9">
+                  <img
+                    src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:good,w_640,ar_375:211/v1634025439/01k3qjh1z4vm2gata76ejhdtj6.jpg"
+                    class="d-block w-100 object-fit-cover"
+                    alt="berita 1"
+                  />
+                </div>
+                <div
+                  class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2"
+                >
+                  <h5>Slide Berita 1</h5>
+                  <p>"Kita Harus Maju dan Berkembang."</p>
+                </div>
+              </div>
+              <!-- Slide 2 -->
+              <div class="carousel-item">
+                <div class="ratio ratio-16x9">
+                  <img
+                    src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:good,w_640,ar_3:2/v1634025439/01kaz4819r55wvxja29znbvas2.jpg"
+                    class="d-block w-100 object-fit-cover"
+                    alt="berita 2"
+                  />
+                </div>
+                <div
+                  class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2"
+                >
+                  <h5>Slide Berita 2</h5>
+                  <p>"Ya bukan seperti itu caranya menyikapi masalah."</p>
+                </div>
+              </div>
+              <!-- Slide 3 -->
+              <div class="carousel-item">
+                <div class="ratio ratio-16x9">
+                  <img
+                    src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:good,w_640,ar_1000:667/v1634025439/01kazz32j5j5vxwvcydp9wy3ya.jpg"
+                    class="d-block w-100 object-fit-cover"
+                    alt="berita 3"
+                  />
+                </div>
+                <div
+                  class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2"
+                >
+                  <h5>Slide Berita 3</h5>
+                  <p>"Ya saya ndak tau apa-apa."</p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#carouselExampleCaptions"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#carouselExampleCaptions"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+          <!-- Dua Berita Pendamping di Bawah Carousel -->
+          <div class="row g-3 mt-2">
+            <!-- Berita Pendamping 1 -->
+            <div class="col-md-6">
+              <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9">
+                  <img
+                    src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:good,w_640,ar_375:211/v1634025439/01k3qjh1z4vm2gata76ejhdtj6.jpg"
+                    class="card-img-top object-fit-cover"
+                    alt="Berita Kecil 1"
+                  />
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fs-6 fw-bold">
+                    Penataan Ulang Kawasan Perkotaan Mulai Dijalankan
+                  </h5>
+                  <p class="card-text small text-muted">
+                    Pemerintah daerah mulai melakukan revitalisasi pada beberapa
+                    sudut jalan utama untuk kenyamanan warga.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Berita Pendamping 2 -->
+            <div class="col-md-6">
+              <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9">
+                  <img
+                    src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:good,w_640,ar_3:2/v1634025439/01kaz4819r55wvxja29znbvas2.jpg"
+                    class="card-img-top object-fit-cover"
+                    alt="Berita Kecil 2"
+                  />
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fs-6 fw-bold">
+                    Respons Cepat Terhadap Isu Lingkungan
+                  </h5>
+                  <p class="card-text small text-muted">
+                    Tokoh masyarakat memberikan tanggapan terkait pentingnya
+                    menjaga kebersihan lingkungan bersama.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sisi Kanan (Kolom Trending 4 Bagian) -->
+        <aside class="col-lg-4">
+          <h4 class="mb-3 border-start border-danger border-4 ps-2 fw-bold">
+            Trending
+          </h4>
+          <div class="list-group shadow-sm">
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">
+                  Harga Bahan Pokok Menjelang Akhir Tahun
+                </h6>
+                <small class="text-danger">30 mnt</small>
+              </div>
+              <p class="mb-1 text-muted small">
+                Masyarakat diimbau untuk tidak melakukan panic buying menyusul
+                sedikit kenaikan harga.
+              </p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">
+                  Festival Seni Budaya Sedot Ribuan Pengunjung
+                </h6>
+                <small class="text-muted">2 jam</small>
+              </div>
+              <p class="mb-1 text-muted small">
+                Acara tahunan ini kembali diselenggarakan dengan lebih meriah
+                dan beragam pertunjukan.
+              </p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">
+                  Kemacetan Panjang di Simpang Empat Utama
+                </h6>
+                <small class="text-muted">4 jam</small>
+              </div>
+              <p class="mb-1 text-muted small">
+                Pengalihan arus lalu lintas dilakukan sementara untuk mengurai
+                kepadatan kendaraan.
+              </p>
+            </a>
+            <a
+              href="#"
+              class="list-group-item list-group-item-action text-center text-primary py-3"
+            >
+              <small class="fw-bold">Lihat Berita Lainnya &rarr;</small>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Script Bootstrap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

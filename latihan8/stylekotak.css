@@ -1,0 +1,54 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(rgba(201,168,199,0.5),rgba(0.0.0.1)) url();
+    background-size: cover;
+    background-position: center;
+    color: rgb(255, 255, 255);
+}
+
+.container {
+    padding: 50px;
+}
+
+.box {
+    width: 200px;
+    height: 100px;
+    margin: 20px;
+    padding: 10px;
+    background: rgba(255,255, 255, 0.2);
+    border: 2px solid rgb(251, 249, 249);
+}
+
+.parent {
+    position: relative;
+    height: 200px;
+    border: 3px solid #36a8d9;
+    background-color: rgba(0, 255, 128, 0.3);
+}
+
+.absolute {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: 3px solid red;
+    background-image: url();
+    background-size: contain;
+}
+
+.fixed-box {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(255, 165, 0, 0.8);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.sticky{
+    position: sticky;
+    top: 0;
+    padding: 5px;
+    background-color: #afa9ad;
+    border: 2px solid #36a8d9;
+}
