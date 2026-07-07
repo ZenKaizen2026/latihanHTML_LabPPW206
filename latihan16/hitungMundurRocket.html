@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perulangan Do While</title>
+</head>
+<body>
+<h2>Simulasi Hitung Mundur Roket</h2>
+<div id="hitung-mundur"></div>
+<script>
+let angka = 3;
+let teks = "";
+do {
+teks += "Luncurkan dalam: " + angka + "<br>";
+angka--; // Mengurangi angka sebanyak 1 setiap perulangan
+} while (angka > 0); // Kondisi dicek setelah teks ditambah
+teks += "<b>BOOM! Roket meluncur!</b>";
+document.getElementById("hitung-mundur").innerHTML = teks;
+</script>
+</body>
+</html>

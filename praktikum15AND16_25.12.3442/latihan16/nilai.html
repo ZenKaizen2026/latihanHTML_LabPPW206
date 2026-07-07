@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Percabangan 'if-elseif-else'</title>
+  </head>
+  <body>
+    <h2>Cek Kelulusan Nilai</h2>
+    <div id="hasil-if"></div>
+    <script>
+      // Deklarasi Variabel
+      let nilaiUjian = 78;
+      let predikat = "";
+      // Logika Percabangan If-Else If-Else
+      if (nilaiUjian >= 85) {
+      predikat = "A (Sangat Baik)";
+      } 
+      else if (nilaiUjian >= 75) {
+      predikat = "B (Baik)";
+      } else if (nilaiUjian >= 60) {
+      predikat = "C (Cukup)";
+      } else {
+      predikat = "D (Remedial)";
+      }
+      // Menampilkan output ke HTML
+      document.getElementById("hasil-if").innerHTML =
+      "Nilai Anda: <b>" + nilaiUjian + "</b><br>" +
+      "Predikat: <b>" + predikat + "</b>";
+      // Menampilkan output ke Console
+      console.log("Nilai:", nilaiUjian, "| Predikat:", predikat);
+    </script>
+  </body>
+</html>

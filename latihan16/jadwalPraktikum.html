@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Percabangan Switch Case Praktikum JS</title>
+  </head>
+  <body>
+    <h2>Info Jadwal Praktikum</h2>
+    <div id="hasil-switch"></div>
+    <script>
+      let hari = "Senin";
+      let jadwal = "";
+      // Logika Switch Case
+      switch (hari) {
+      case "Senin":
+      jadwal = "Praktikum Struktur Data Pukul 08.00";
+      break;case "Selasa":
+      jadwal = "Praktikum Basis Data Pukul 10.00";
+      break;
+      case "Rabu":
+      jadwal = "Praktikum Pemrograman Web Pukul 13.00";
+      break;
+      case "Kamis":
+      jadwal = "Praktikum Jaringan Komputer Pukul 08.00";
+      break;
+      case "Jumat":
+      jadwal = "Praktikum Machine Learning Pukul 08.00";
+      break;
+      default:
+      jadwal = "Hari libur atau input tidak valid.";
+      }
+      document.getElementById("hasil-switch").innerHTML =
+      "Hari: <b>" + hari + "</b><br>Agenda: <b>" + jadwal + "</b>";
+    </script>
+  </body>
+</html>

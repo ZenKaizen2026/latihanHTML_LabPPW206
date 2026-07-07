@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validasi Registrasi Mahasiswa Baru</title>
+    <style>
+      /* CSS MINIMALIS */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .form-container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #1f2937;
+        margin-bottom: 24px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #4b5563;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #2563eb;
+      }
+
+      /* Gaya untuk Pesan Error */
+      .error-msg {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+      }
+
+      input.invalid {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: #1d4ed8;
+      }
+
+      .success-alert {
+        background-color: #dcfce7;
+        color: #15803d;
+        padding: 12px;
+        border-radius: 4px;
+        text-align: center;
+        margin-bottom: 15px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-container">
+      <h2>Registrasi Mahasiswa Amikom</h2>
+      <div id="success-alert" class="success-alert">
+        Pendaftaran Berhasil Dikirim!
+      </div>
+
+      <form id="regForm" novalidate>
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input
+            type="text"
+            id="nama"
+            placeholder="Masukkan nama sesuai ijazah"
+          />
+          <div id="error-nama" class="error-msg">Nama lengkap wajib diisi.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Aktif</label>
+          <input type="email" id="email" placeholder="contoh@kampus.com" />
+          <div id="error-email" class="error-msg">
+            Format email tidak valid.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodi">Program Studi</label>
+          <select id="prodi">
+            <option value="">-- Pilih Program Studi --</option>
+            <option value="TI">Teknik Informatika</option>
+            <option value="SI">Sistem Informasi</option>
+            <option value="TK">Teknik Komputer</option>
+          </select>
+          <div id="error-prodi" class="error-msg">
+            Silakan pilih program studi Anda.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password Akun</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Minimal 8 karakter"
+          />
+          <div id="error-password" class="error-msg">
+            Password harus minimal 8 karakter.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Konfirmasi Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Ulangi password"
+          />
+          <div id="error-confirm" class="error-msg">
+            Konfirmasi password tidak cocok.
+          </div>
+        </div>
+
+        <button type="submit">Daftar Sekarang</button>
+      </form>
+    </div>
+  </body>
+  <script>
+    const form = document.getElementById("regForm");
+    const successAlert = document.getElementById("success-alert");
+    // Fungsi Helper untuk menampilkan error (Manipulasi DOM CSS & Teks)
+    function tunjukkanError(
+      inputElement,
+      errorElement,
+      tampilkan,
+      pesanKustom = "",
+    ) {
+      if (tampilkan) {
+        inputElement.classList.add("invalid");
+        errorElement.style.display = "block";
+        if (pesanKustom) errorElement.textContent = pesanKustom;
+      } else {
+        inputElement.classList.remove("invalid");
+        errorElement.style.display = "none";
+      }
+    }
+    // Event Listener saat form dikirim (submit)
+    form.addEventListener("submit", function (event) {
+      // Menghentikan aksi default form (mencegah reload halaman otomatis)
+      event.preventDefault();
+
+      // Mengambil elemen dan value input secara dinamis
+
+      const nama = document.getElementById("nama");
+      const email = document.getElementById("email");
+      const prodi = document.getElementById("prodi");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirm Password");
+
+      // Mengambil elemen penampung pesan error
+      const errNama = document.getElementById("error-nama");
+      const errEmail = document.getElementById("error-email");
+      const errProdi = document.getElementById("error-prodi");
+      const errPassword = document.getElementById("error-password");
+      const errConfirm = document.getElementById("error-confirm");
+
+      // Variabel penanda status validasi
+      let formValid = true;
+
+      // JENIS VALIDASI 1: Cek Wajib Isi (Nama)
+      if (nama.value.trim() == "") {
+        tunjukkanError(nama, errNama, true);
+        formvalid = false;
+      } else {
+        tunjukkanError(nama, errNama, false);
+      }
+
+      //---JENIS VALIDASI 2: Cek Format Teks via Regex(Email)---
+      const emailPattern = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z]{2,6}$/;
+      if (email.value.trim() == "") {
+        tunjukkanError(email, errEmail, true, "Email wajib diisi.");
+        formValid = false;
+      } else if (!emailPattern.test(email.value.trim())) {
+        tunjukkanError(email, errEmail, true, "Format email tidak valid.");
+        formValid = false;
+      } else {
+        tunjukkanError(email, errEmail, false);
+      }
+
+      //---JENIS VALIDASI 3: Cek Pilihan Dropdown(Prodi)---
+      if ((prodi.value = "")) {
+        tunjukkanError(prodi, errProdi, true);
+        formValid = false;
+      } else {
+      }
+
+      //---JENIS VALIDASI 4: Cek Minimal Panjang Karakter(Password)---
+      if (password.value.length < 8) {
+        tunjukkanError(password, errPassword, true);
+        formValid = false;
+      } else {
+        tunjukkanError(password, errPassword, false);
+      }
+
+      //---JENIS VALIDASI 5: Cek Kesesuaian Data antara 2 Input(Password Match)---
+      if (confirmPassword.value == "") {
+        tunjukkanError();
+        (confirmPassword,
+          errConfirm,
+          true,
+          "Konfirmasi password wajib diisi.",
+          (formValid = false));
+      } else if (password.value === confirmPassword.value) {
+        tunjukkanError(
+          confirmPassword,
+          errConfirm,
+          true,
+          "Konfirmasi password tidak cocok.",
+        );
+        formValid = false;
+      } else {
+        tunjukkanError(confirmPassword, errConfirm, false);
+      }
+      // JIKA SEMUA VALIDASI LOLOS
+      if (formValid) {
+        successAlert.style.display = "block";
+        // Tampilkan alert sukses
+        form.reset();
+        // Kosongkan seluruh input form
+        // Menghilangkan alert sukses setelah 4 detik
+        setTimeout(() => {
+          successAlert.style.display = "none";
+        }, 4000);
+      }
+    });
+  </script>
+</html>

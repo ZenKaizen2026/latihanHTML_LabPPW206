@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplikasi Prediksi Cuaca - Pure HTML/CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* 1. VARIABEL & RESET STYLES */
+      :root {
+        --tosca-dark: #004d4d;
+        --tosca-main: #008080;
+        --tosca-light: #e6f2f2;
+        --putih-tulang: #f9f8f4;
+        --putih-tulang-dark: #eeece1;
+        --text-dark: #2b2b2b;
+        --text-muted: #6c757d;
+        --shadow-soft: 0 4px 20px rgba(0, 80, 80, 0.05);
+        --shadow-card: 0 10px 30px rgba(0, 80, 80, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--putih-tulang);
+        color: var(--text-dark);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        line-height: 1.5;
+      }
+
+      /* 2. HEADER STYLING */
+      header {
+        background-color: var(--tosca-main);
+        color: #ffffff;
+        padding: 1.25rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .badge {
+        background-color: #ffffff;
+        color: var(--tosca-main);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      /* 3. MAIN CONTENT LAYOUT */
+      main {
+        flex: 1;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+      }
+
+      /* Info Kota & Status */
+      .status-section {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .city-name {
+        font-size: 2rem;
+        color: var(--tosca-main);
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .city-subtitle {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* 4. RESPONSIVE CARDS GRID */
+      .forecast-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1.5rem;
+        justify-content: center;
+      }
+
+      /* Weather Card Styling */
+      .weather-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 1.5rem;
+        text-align: center;
+        border: 1px solid rgba(0, 80, 80, 0.06);
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .weather-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-card);
+        border-color: var(--tosca-main);
+      }
+
+      .card-day {
+        font-weight: 700;
+        color: var(--text-dark);
+        font-size: 1.1rem;
+      }
+
+      .card-date {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .weather-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0.5rem auto;
+        display: block;
+        filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.08));
+      }
+
+      .card-temp {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--tosca-main);
+        margin-bottom: 0.25rem;
+      }
+
+      .card-desc {
+        font-size: 0.85rem;
+        text-transform: capitalize;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        min-height: 40px;
+      }
+
+      /* Card Meta Details */
+      .card-meta {
+        display: flex;
+        border-top: 1px solid var(--putih-tulang-dark);
+        padding-top: 0.75rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .meta-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1rem;
+      }
+
+      .meta-item:first-child {
+        border-right: 1px solid var(--putih-tulang-dark);
+      }
+
+      .meta-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #999;
+      }
+
+      .meta-value {
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      /* Loading Spinner Manual CSS */
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid var(--tosca-light);
+        border-top: 4px solid var(--tosca-main);
+        border-radius: 50%;
+        margin: 2rem auto;
+        animation: spin 1s linear infinite;
+        display: none;
+      }
+
+      .spinner.active {
+        display: block;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      /* Styling untuk Search Section & Pill-Design */
+      .search-section {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
+      }
+
+      .search-box {
+        display: flex;
+        width: 100%;
+        max-width: 500px; /* Membuatnya responsif di layar besar/kecil */
+        background-color: #ffffff;
+        border-radius: 50px; /* Ini yang membuat efek kapsul (pill-design) */
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        border: 1px solid rgba(0, 80, 80, 0.1);
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+
+      .search-box:focus-within {
+        box-shadow: var(--shadow-card);
+        border-color: var(--tosca-main);
+      }
+
+      #cityInput {
+        flex: 1;
+        border: none;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: var(--text-dark);
+        outline: none;
+        background: transparent;
+      }
+
+      #searchBtn {
+        background-color: var(--tosca-main);
+        color: #ffffff;
+        border: none;
+        padding: 0 2rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #searchBtn:hover {
+        background-color: var(--tosca-dark);
+      }
+
+      /* 5. FOOTER STYLING */
+      footer {
+        background-color: var(--tosca-main);
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 0.9rem;
+        border-top: 3px solid var(--tosca-dark);
+      }
+
+      footer p:last-child {
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="header-title">☀️ CuacaKita</div>
+        <span class="badge">Prakiraan 5 Hari</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-section">
+        <div class="search-box">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Masukkan nama kota... (Contoh: Surabaya)"
+            value="Jakarta"
+          />
+          <button type="button" id="searchBtn">Cari</button>
+        </div>
+      </section>
+      <section class="status-section">
+        <h2 id="cityName" class="city-name">Menyiapkan Data...</h2>
+        <p id="citySubtitle" class="city-subtitle">
+          Memuat informasi cuaca terkini
+        </p>
+        <div id="loadingSpinner" class="spinner"></div>
+      </section>
+
+      <div class="forecast-grid" id="weatherForecastContainer"></div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 CuacaKita. Hak Cipta Dilindungi.</p>
+      <p>Built with Semantic HTML5 & Modern CSS3 Grid</p>
+    </footer>
+    <script>
+      const searchBtn = document.getElementById("searchBtn");
+      const cityInput = document.getElementById("cityInput");
+      const API_KEY = "00bae25458b8f6b706a190d319505edd"; // Ganti dengan API Key OpenWeatherMap Anda
+      const cityNameEl = document.getElementById("cityName");
+      const citySubtitleEl = document.getElementById("citySubtitle");
+      const forecastContainer = document.getElementById(
+        "weatherForecastContainer",
+      );
+      const loadingSpinner = document.getElementById("loadingSpinner");
+
+      // ASYNC FETCH FUNCTION (Data Kota bersifat Statis)
+      async function getWeatherData(city) {
+        forecastContainer.innerHTML = "";
+        loadingSpinner.classList.add("active");
+        cityNameEl.textContent = "Memuat ...";
+        citySubtitleEl.textContent = "";
+
+        const url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}&units=metric&lang=id`;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok)
+            throw new Error(
+              `Kota "${city}" tidak ditemukan atau token tidak valid.`,
+            );
+
+          const data = await response.json();
+
+          cityNameEl.textContent = `${data.city.name}`;
+          citySubtitleEl.textContent = `Negara: ${data.city.country} | Koordinat: ${data.city.coord.lat}, ${data.city.coord.lon}`;
+
+          const dailyForecasts = data.list.filter((item) =>
+            item.dt_txt.includes("12:00:00"),
+          );
+
+          renderForecast(dailyForecasts);
+        } catch (error) {
+          cityNameEl.textContent = "Gagal Memuat";
+          citySubtitleEl.textContent = error.message;
+        } finally {
+          loadingSpinner.classList.remove("active");
+        }
+      }
+
+      // RENDER METODE DON
+      function renderForecast(forecasts) {
+        forecastContainer.innerHTML = "";
+
+        forecasts.forEach((day) => {
+          const dateObj = new Date(day.dt * 1000);
+          const hariFormat = dateObj.toLocaleDateString("id-ID", {
+            weekday: "long",
+          });
+
+          const tanggalFormat = dateObj.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+          });
+          const temp = Math.round(day.main.temp);
+          const desc = day.weather[0].description;
+          const iconCode = day.weather[0].icon;
+          const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+
+          const cardHTML = `
+       <div class="weather-card">
+       <div>
+       <div class="card-day">${hariFormat}</div>
+       <div class="card-date">${tanggalFormat}</div>
+       </div>
+       <img class="weather-icon" src="${iconUrl}" alt="${desc}">
+       <div>
+       <div class="card-temp">${temp}°C</div>
+       <div class="card-desc">${desc}</div>
+       </div>
+       <div class="card-meta">
+       <div class="meta-item">
+       <span class="meta-label">Lembap</span>
+       <span class="meta-value">${day.main.humidity}%</span>
+       </div>
+       <div class="meta-item">
+       <span class="meta-label">Angin</span>
+       <span class="meta-value">${Math.round(day.wind.speed * 3.6)} km/j</span>
+       </div>
+       </div>
+       </div>
+      `;
+          forecastContainer.insertAdjacentHTML("beforeend", cardHTML);
+        });
+      }
+      // Fungsi klik tombol Cari
+      searchBtn.addEventListener("click", () => {
+        const city = cityInput.value.trim();
+        if (city) {
+          getWeatherData(city);
+        }
+      });
+
+      // Fungsi tekan Enter 
+      cityInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          searchBtn.click();
+        }
+      // (Opsional) Memuat cuaca otomatis saat halaman pertama kali dibuka
+      getWeatherData("Jakarta");
+      });
+    </script>
+  </body>
+</html>

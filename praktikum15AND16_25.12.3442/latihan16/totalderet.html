@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perulangan While</title>
+</head>
+<body>
+<h2>Menghitung Total Deret Angka (1 sampai 5)</h2>
+<div id="hasil-hitung"></div>
+<script>
+let counter = 1;
+// Angka awal
+let total = 0;
+// Wadah untuk menyimpan hasil penjumlahan
+let teksProses = "";
+// Loop akan berjalan selama counter ≤ 5
+while (counter <= 5) {
+// Tambahkan nilai counter ke dalam total
+total += counter;
+teksProses += "Ditambah " + counter + " → Total sementara: " + total + "<br>";
+// Naikkan nilai counter agar tidak terjadi infinite loop
+counter++;
+}teksProses += "<br><b>Hasil Akhir Penjumlahan: " + total + "</b>";
+// Tampilkan hasil ke halaman web
+document.getElementById("hasil-hitung").innerHTML = teksProses;
+</script>
+</body>
+</html>

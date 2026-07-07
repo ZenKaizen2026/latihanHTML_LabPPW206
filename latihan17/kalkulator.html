@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studi Kasus: Kalkulator Sederhana</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .calculator-card {
+        max-width: 450px;
+        margin: 50px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card calculator-card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Kalkulator Sederhana</h4>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="angka1" class="form-label">Angka Pertama</label>
+            <input
+              type="number"
+              id="angka1"
+              class="form-control"
+              placeholder="Masukkan angka"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="angka2" class="form-label">Angka Kedua</label>
+            <input
+              type="number"
+              id="angka2"
+              class="form-control"
+              placeholder="Masukkan angka"
+            />
+          </div>
+
+          <div class="d-flex justify-content-between gap-2 mb-4">
+            <button
+              class="btn btn-outline-primary flex-fill"
+              onclick="hitung('tambah')"
+            >
+              +
+            </button>
+            <button
+              class="btn btn-outline-primary flex-fill"
+              onclick="hitung('kurang')"
+            >
+              -
+            </button>
+            <button
+              class="btn btn-outline-primary flex-fill"
+              onclick="hitung('kali')"
+            >
+              ×
+            </button>
+            <button
+              class="btn btn-outline-primary flex-fill"
+              onclick="hitung('bagi')"
+            >
+              /
+            </button>
+          </div>
+
+          <div class="alert alert-secondary text-center mb-0" id="box-hasil">
+            <h5 class="mb-0">Hasil: <span id="hasil">-</span></h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+// 1. FUNGSI OPERASI MATEMATIKA (Global Scope)
+//
+function tambah(a, b) {
+return a + b;
+}
+function kurang(a, b) {
+return a - b;
+}
+function kali(a, b) {
+return a * b;
+}
+function bagi(a, b) {
+if (b == 0) {
+return "Error (Bagi 0)";
+}
+return a / b;
+}
+//
+// 2. FUNGSI UTAMA / CONTROLLER
+//
+function hitung(operasi) {
+// LOCAL SCOPE (Variabel di bawah hanya hidup di dalam fungsi hitung)
+// Mengambil nilai input dan mengubahnya menjadi tipe data float (angka)
+const num1 = parseFloat(document.getElementById("angka1").value);
+const num2 = parseFloat(document.getElementById("angka2").value);
+// Element DOM untuk menampilkan hasil
+const hasilElement = document.getElementById("hasil");
+const boxHasil = document.getElementById("box-hasil");
+// Validasi jika input kosong / bukan angka
+if (isNaN(num1) || isNaN(num2)) {
+hasilElement.innerText = "Input tidak valid";
+boxHasil.className = "alert alert-danger text-center mb-0";
+return; // Hentikan eksekusi fungsi
+}
+let nilaiHasil;
+// Menentukan fungsi mana yang dipanggil berdasarkan parameter 'operasi
+switch (operasi) {
+
+case "tambah":
+nilaiHasil = tambah(num1, num2);
+break;
+case "kurang":
+nilaiHasil = kurang(num1, num2);
+break;
+case "kali":
+nilaiHasil = kali(num1, num2);
+break;
+case "bagi":
+nilaiHasil = bagi(num1, num2);
+break;
+default:
+nilaiHasil = "Operasi tidak dikenal";
+}
+//Tampilkan hasil ke layar
+hasilElement.innerText = nilaiHasil;
+//Mengubah warna alert Bootstrap menjadi sukses jika berhasil
+if (typeof nilaiHasil === "string" && nilaiHasil.includes("Error")) {
+boxHasil.className = "alert alert-warning text-center mb-0";
+} else {
+boxHasil.className = "alert alert-success text-center mb-0";
+}
+}
+</script>
+</html>
+//a. Jumlah dan Nama Function di Dalam Script
+Berdasarkan analisis terhadap kode program pada file scope.html, terdapat 3 (tiga) buah function. Adapun nama-nama function tersebut adalah sebagai berikut:
+
+> tesGlobalScope()
+
+> tesLocalScope()
+
+> tesBlockScope()
+
+b. Jumlah dan Nama Variabel Berdasarkan Jenis Scope-nya
+Berdasarkan karakteristik ruang lingkup (scope) variabel pada JavaScript di dalam script tersebut, berikut adalah rincian jumlah dan nama variabelnya:
+
+> Variabel Global (Jumlah: 1)
+
+ Nama variabel: variabelGlobal (Dideklarasikan di luar fungsi menggunakan kata kunci let, sehingga dapat diakses oleh seluruh fungsi di bawahnya).
+
+> Variabel Lokal / Function Scope (Jumlah: 1)
+
+  Nama variabel: variabelLokal (Dideklarasikan di dalam function tesLocalScope(), sehingga ruang lingkup aksesnya hanya terbatas di dalam fungsi tersebut).
+
+> Variabel Block Scope (Jumlah: 2)
+
+  Nama variabel: variabelBlock (Dideklarasikan menggunakan let di dalam blok if (true), sehingga terikat pada block scope tersebut dan akan menghasilkan error jika diakses dari luar blok).
+
+  Nama variabel: error (Dideklarasikan secara implisit sebagai parameter pada blok catch (error), di mana variabel ini hanya dapat dikenali di dalam ruang lingkup blok catch tersebut).
+
+> Variabel Non-Block Scope / Berperilaku Global (Jumlah: 1)
+
+  Nama variabel: variabelVar (Meskipun ditulis di dalam blok if (true), karena menggunakan kata kunci var, variabel ini tidak menganut block scope sehingga tetap dapat meloloskan diri dan dibaca di luar blok).

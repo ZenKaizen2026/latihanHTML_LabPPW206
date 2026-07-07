@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo 3 Jenis Scope di JavaScript</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 500px;
+        width: 100%;
+      }
+      h2 {
+        color: #333;
+        margin-top: 0;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      button {
+        padding: 12px;
+        font-size: 15px;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+      }
+      .btn-global {
+        background-color: #28a745;
+      }
+      .btn-local {
+        background-color: #007bff;
+      }
+      .btn-block {
+        background-color: #dc3545;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      .console-box {
+        background-color: #1e1e1e;
+        color: #75df50;
+        padding: 15px;
+        border-radius: 5px;
+        font-family: "Courier New", Courier, monospace;
+        min-height: 80px;
+        white-space: pre-line;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Eksperimen Scope JavaScript</h2>
+      <p>
+        Klik tombol di bawah untuk melihat bagaimana JavaScript mengakses atau
+        membatasi variabel berdasarkan Scope-nya.
+      </p>
+
+      <div class="btn-group">
+        <button class="btn-global" onclick="tesGlobalScope()">
+          1. Tes Global Scope
+        </button>
+        <button class="btn-local" onclick="tesLocalScope()">
+          2. Tes Local (Function) Scope
+        </button>
+        <button class="btn-block" onclick="tesBlockScope()">
+          3. Tes Block Scope (Error Demo)
+        </button>
+      </div>
+
+      <div class="console-box" id="output-console">
+        Nilai awal console... Siap menerima aksi.
+      </div>
+    </div>
+
+    <script>
+    const consoleBox = document.getElementById("output-console");
+
+    // 1. GLOBAL SCOPE
+    // Variabel ini dideklarasikan di luar fungsi/blok apa pun.
+    // Bisa diakses, dibaca, dan diubah dari fungsi mana pun di bawahnya.
+    let variabelGlobal = "Saya ada di GLOBAL!";
+    
+    function tesGlobalScope() {
+      consoleBox.innerText = `[Akses Sukses]\nFungsi ini berhasil memanggil variabel global:\n"${variabelGlobal}"`;
+      consoleBox.style.color = "#75df50";
+    }
+
+    // 2. LOCAL/FUNCTION SCOPE
+    function tesLocalScope() {
+      // Variabel ini berada di dalam fungsi, hanya hidup di dalam fungsi ini.
+      let variabelLokal = "Saya terkurung di dalam Fungsi!";
+      consoleBox.innerText = `[Akses Sukses]\n Membaca dari dalam fungsi:\n "${variabelLokal}"\n\nDan kita juga tetap bisa memanggil global di sini:\n "${variabelGlobal}"`;
+      consoleBox.style.color = "#75df50";
+    }
+
+    // 3. BLOCK SCOPE
+    function tesBlockScope() {
+      consoleBox.innerText = ""; // Bersihkan teks awal
+
+      // Sebuah blok ditandai dengan kurung kurawal {} seperti pada IF, FOR, atau WHILE
+      if (true) {
+        // Variabel dengan 'let' atau 'const di dalam {} menganut BLOCK SCOPE
+        let variabelBlock = "Saya terjebak di dalam Blok IF!";
+        // Variabel dengan 'var' TIDAK menganut block scope
+        var variabelVar = "Saya pake 'var', jadi saya bisa lolos dari blok.";
+        
+        consoleBox.innerText += `[Dalam Blok IF]: Berhasil membaca let → "${variabelBlock}"\n`;
+      }
+
+      // MENCANTUMKAN PEMBUKTIAN ERROR
+      try {
+        // Baris ini akan memicu eror karena variabelBlock (let)
+        // tidak bisa diakses di luar kurung kurawal IF
+        consoleBox.innerText += `[Luar Blok IF]: Mencoba membaca let → ${variabelBlock}\n`;
+      } catch (error) {
+        // Harus di dalam catch agar error.message bisa terbaca
+        consoleBox.innerText += `\n [Akses Gagal / Error di Luar Blok]: \n Variabel 'let' di dalam IF tidak bisa diintip dari luar blok!\n Pesan Error: ${error.message} \n \n`;
+      }
+
+      // Membuktikan kalau 'var' meloloskan diri dari block scope
+      consoleBox.innerText += `[Luar Blok IF]: Membaca 'var' → "${variabelVar}"`;
+      consoleBox.style.color = "#ffc107"; // Ubah warna jadi warning/oranye untuk demo error
+    }
+  </script>
+  </body>
+</html>

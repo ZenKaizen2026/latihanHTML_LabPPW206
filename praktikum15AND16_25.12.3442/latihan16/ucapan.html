@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Percabangan 'if'</title>
+</head>
+<body>
+<h2>Ucapan Selamat</h2>
+<p>Tampilkan "Selamat Siang!" jika jam menunjukkan kurang dari pukul 18:00:</p>
+<p id="demo">Selamat Malam!</p>
+<script>
+// Pernyataan new Date().getHours()
+// mengembalikan jam saat ini (dalam format 24 jam)
+if (new Date().getHours() < 18) {
+// Jika jam menunjukkan kurang dari pukul 18:00,
+// maka tampilkan "Selamat Siang!"
+document.getElementById("demo").innerHTML = "Selamat Siang!";
+}
+</script>
+</body>
+</html>

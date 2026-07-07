@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perulangan for</title>
+</head>
+<body>
+    <h2>Daftar Angka Ganjil (20-30)</h2>
+    <ul id="daftar-ganjil"></ul>
+    <script>
+        let outputhtml = "";
+        for (let i = 20; i <= 30; i++) {
+            if (i % 2 !== 0) {
+                outputhtml += "<li>angka " + i + " = bilangan ganjil</li>";
+            }
+        }
+        document.getElementById("daftar-ganjil").innerHTML = outputhtml;
+    </script>
+</body>
+</html>

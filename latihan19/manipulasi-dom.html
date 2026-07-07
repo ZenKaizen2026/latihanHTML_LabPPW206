@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belajar Seleksi Elemen DOM</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        background-color: #f4f4f9;
+      }
+      .container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .text-pola {
+        color: #2c3e50;
+        font-weight: bold;
+      }
+      .highlight {
+        background-color: yellow;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="main-container">
+      <h1 id="judul-utama">Latihan Seleksi DOM JavaScript</h1>
+
+      <p class="paragraf-info">
+        Ini adalah paragraf info pertama dengan class.
+      </p>
+      <p class="paragraf-info">Ini adalah paragraf info kedua dengan class.</p>
+
+      <div class="box">
+        <span>Teks di dalam span 1.</span> |
+        <span>Teks di dalam span 2.</span>
+      </div>
+
+      <div class="artikel-wrapper">
+        <h3>Judul Artikel</h3>
+        <p>
+          Ini adalah contoh artikel yang akan kita seleksi menggunakan
+          querySelector.
+          <a href="#" class="link-baca">Baca selengkapnya...</a>
+        </p>
+      </div>
+    </div>
+  </body>
+
+  <script>
+      console.log(
+        "%c--- PROSES SELEKSI DOM DIMULAI ---",
+        "color: green; font-weight: bold; font-size: 14px;", );
+   
+        // 1. SELEKSI BERDASARKAN ID (getElementById)
+        // Mengembalikan 1 elemen tunggal
+    const judul = document.getElementById("judul-utama");
+    console.log("1. Berdasarkan ID:", judul);
+
+        // Mengubah warna judul menjadi merah
+    judul.style.color = "#e74c3c";
+    
+    // 2. SELEKSI BERDASARKAN CLASS NAME (getElementsByClassName)
+    // Mengembalikan HTMLCollection (seperti array)
+    const paragrafSama = document.getElementsByClassName("paragraf-info");
+    console.log("2. Berdasarkan Class Name (HTMLCollection):", paragrafSama); 
+    console.log("Jumlah elemen dengan class tersebut:", paragrafSama.length);
+
+    // Karena hasilnya HTML Collection, kita harus gunakan
+    // index atau loop untuk memanipulasinya
+    if (paragrafSama.length > 0) {
+    }
+    // Memberi background kuning pada elemen pertama
+    paragrafSama[0].classList.add("highlight");
+
+    // 3. SELEKSI BERDASARKAN TAG NAME (getElementsByTagName)
+    // Mengembalikan HTMLCollection berisi semua tag yang dicari
+    const semuaSpan= document.getElementsByTagName("span");
+    console.log("3. Berdasarkan Tag Name (span):", semuaSpan);
+
+    // Mengubah teks semua tag span menggunakan
+    // perulangan (harus diubah ke Array dulu)
+    Array.from(semuaSpan).forEach((span, indeks) => {
+    span.textContent = `Span ke-${indeks + 1} (Telah Diubah via JS)`;
+    });
+
+    // 4. SELECTIONS MENGGUNAKAN CSS SELECTORS (querySelector & querySelectorAll)
+
+    // a. querySelector Mengembalikan HANYA elemen pertama yang cocok
+    const linkArtikel = document.querySelector(".artikel-wrapper .link-baca");
+    console.log("4a. querySelector (CSS Selector):", linkArtikel);
+    linkArtikel.style.textDecoration = "none";
+    linkArtikel.style.color = "green";
+
+    // b. querySelectorAll → Mengembalikan NodeList (semua yang cocok)
+    // Mencari semua paragraf yang ada di dalam elemen ber-ID 'main-container'
+    const semuaP_DiContainer = document.querySelectorAll("#main-container p");
+    console.log("4b. querySelectorAll (NodeList):", semuaP_DiContainer);
+
+    // Berbeda dengan HTMLCollection, NodeList bisa langsung
+    // menggunakan .forEach() tanpa convert
+    semuaP_DiContainer.forEach((p) => {
+    }); 
+    p.style.borderLeft = "4px solid #3498db"; 
+    p.style.paddingLeft = "10px";
+
+    // 5. HTML OBJECT SELECTIONS (Seleksi Objek Bawaan HTML/Browser)
+    // JavaScript menyediakan jalan pintas langsung untuk
+    // mengakses objek-objek utama dokumen
+    console.log("5a. Objek Document URL:", document.URL);
+    console.log("5b. Objek Head HTML:", document.head);
+    console.log("5c. Objek Body HTML:", document.body);
+    console.log("5d. Objek Judul Halaman (Title):", document.title);
+  </script>
+  
+</html>

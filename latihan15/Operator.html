@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belajar Operator JavaScript</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: white;
+      }
+
+      .kategori {
+        font-weight: bold;
+        color: #007bff;
+        margin-top: 20px;
+        border-top: 2px solid #007bff;
+      }
+
+      .hasil {
+        font-weight: bold;
+        color: #333;
+        background-color: #e0e0e0;
+        padding: 5px;
+        border-radius: 3px;
+        font-size: 1.1em;
+        font-family: "Courier New", Courier, monospace;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Belajar Operator JavaScript</h1>
+      <p>Hasil eksekusi operator JavaScript akan ditampilkan di bawah ini:</p>
+      <div id="output"></div>
+    </div>
+    <script>
+      const outputDiv = document.getElementById("output");
+
+      //Fungsi Pembantu untuk mencetak hasil ke layar
+      function tampilkan(penjelasan, ekspresi, hasil) {
+        outputDiv.innerHTML += `
+          <div>
+            <p>${penjelasan} (<code style="background:#eee;padding:2px 5px;">${ekspresi}</code>)<span class="hasil">${hasil}</span></p>
+          </div>
+        `;
+      }
+
+      function buatJudul(judul) {
+        outputDiv.innerHTML += `<div class="kategori">${judul}</div>`;
+      }
+
+      //1. Operator Aritmatika (Hitungan Matematika)
+      buatJudul("<h3>1. Operator Aritmatika (Hitungan Matematika)</h3>");
+      let a = 10;
+      let b = 3;
+
+      tampilkan("Penjumlahan (+)", "10 + 3", a + b);
+      tampilkan("Pengurangan (-)", "10 - 3", a - b);
+      tampilkan("Perkalian (*)", "10 * 3", a * b);
+      tampilkan("Pembagian (/)", "10 / 3", a / b);
+      tampilkan("Sisa Bagi / Modulo (%)", "10 % 3", a % b);
+
+      //2. Operator Penugasan (Assignment/pengisiian nilai)
+      buatJudul("<h3>2. Operator Penugasan (Assignment/pengisiian nilai)</h3>");
+
+      let x = 5;//menngisi nilai 5 ke variabel x
+      tampilkan("isi nilai awal x", "x = 5", x);
+
+      x += 3; //Sama denganx = x + 3
+      tampilkan("Tambah lalu isi (+=)", "x += 3", x);
+
+      //3. Operator Perbandingan (Membandingkan nilai/ Menghasilkan nilai boolean(true/false))
+      buatJudul("<h3>3. Operator Perbandingan (Membandingkan nilai/ Menghasilkan nilai boolean(true/false))</h3>");
+
+      let nilaiUjian = 85;
+      let KKM = 75;
+
+      tampilkan("Apakah nilai ujian lebih besar dari KKM?", "85 > 75", nilaiUjian > KKM);
+      tampilkan("Apakah nilai ujian lebih kecil dari KKM?", "85 < 75", nilaiUjian < KKM);
+      
+      //Perbedaan = (hanya cek nilai) dengan === (cek nilai dan tipe data)
+      tampilkan("Apakah nilai ujian sama dengan KKM?", "85 == 75", nilaiUjian == KKM);
+      tampilkan("Apakah nilai ujian sama dengan KKM (cek tipe data)?", "85 === 75", nilaiUjian === KKM);
+
+      //4. Operator Logika (Membandingkan beberapa kondisi/ Menghasilkan nilai boolean(true/false))
+      buatJudul("<h3>4. Operator Logika (Membandingkan beberapa kondisi/ Menghasilkan nilai boolean(true/false))</h3>");
+
+      let punyaTiket = true;
+      let pakaiSepatu = false;
+
+      //operator AND (&&) -> Harus Benar Semua baru menghasilkan true
+      tampilkan("Logika AND (&&)", "true && false", punyaTiket && pakaiSepatu);
+
+      //operator OR (||) -> Cukup salah satu benar sudah menghasilkan true
+      tampilkan("Logika OR (||)", "true || false", punyaTiket || pakaiSepatu);
+
+      //operator NOT (!) -> Membalik nilai boolean/kondisi
+      tampilkan("Logika NOT (!)", "!true", !punyaTiket);
+    </script>
+  </body>
+</html>

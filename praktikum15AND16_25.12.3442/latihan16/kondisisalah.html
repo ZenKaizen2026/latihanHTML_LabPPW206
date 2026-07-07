@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perulangan Do While</title>
+</head>
+<body>
+<h2>Contoh Eksklusif Do-While</h2>
+<div id="status-do-while"></div>
+<script>
+let angka = 10;
+let hasil = "";
+// Kondisi sejak awal SALAH (angka tidak kurang dari 5)
+// Namun do-while tetap menjalankan blok kode pertama kali
+do {
+hasil += "Teks ini tetap muncul 1x meski kondisi (10 < 5) salah.<br>";
+angka++;
+} while (angka < 5);
+document.getElementById("status-do-while").innerHTML = hasil;
+</script>
+</body>
+</html>

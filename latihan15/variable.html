@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menampilkan Variable dan tipe data pada JavaScript</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        line-height: 1.6;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+      }
+      .hasil {
+        font-weight: bold;
+        color: #333;
+        background-color: #e0e0e0;
+        padding: 5px;
+        border-radius: 3px;
+      }
+      h2 {
+        color: #007bff;
+        border-bottom: 2px solid #007bff;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Halo Mahasiswa</h2>
+      <p>
+        Buka <strong>Console Browser</strong>(Klik Kanan -> Inspect -> Console)
+        atau lihat halaman dibawah ini
+      </p>
+
+      <div id="display-area"></div>
+    </div>
+    <script>
+      //Variable & Fungsi bantuan untuk mencetak output dalam id display-area
+      const area = document.getElementById("display-area");
+
+      function cetak(text) {
+        area.innerHTML += `<p>${text}</p>`;
+        console.log(text);
+      }
+
+      //1. Menampilkan Variable
+      let nama = "Budi Doremi";
+      const Nim = 123456789;
+
+      cetak(`<h2>Menampilkan Variable 'let' dan 'const'</h2>`);
+      cetak(`Nama Mahasiswa: <span class="hasil">${nama}</span>`);
+      cetak(`NIM (Tetap): <span class="hasil">${Nim}</span>`);
+
+      //2. Menampilkan Tipe Data (type of)
+      cetak(`<h2>Menampilkan Tipe Data Dasar</h2>`);
+
+      //String (Teks - Harus pakai tanda kutip)
+      let prodi = "Sistem Informasi";
+      cetak(`1. <b>String</b>:${prodi} (Tipe:${typeof prodi}`);
+
+      //Number (Angka - Tanpa tanda kutip)
+      let semester = 2;
+      let ipk = 3.85;
+      cetak(`2. <b>Number</b>: ${semester} & ${ipk} (Tipe:${typeof ipk})`);
+
+      //Boolean (Logika - Hanya true/false)
+      let lulusUjian = true;
+      cetak(`3. <b>Boolean</b>: ${lulusUjian} (Tipe:${typeof lulusUjian})`);
+
+      //Array (Daftar - Pakai tanda kurung siku [])
+      let mataKuliah = [
+        "Algoritma Pemrograman",
+        "Jaringan komputer",
+        "Basis Data",
+      ];
+      cetak(
+        `4. <b>Array</b>: ${mataKuliah[0]}, ${mataKuliah[1]}, ${mataKuliah[2]} (Tipe:${typeof mataKuliah})`,
+      );
+
+      //Object (Objek - Pakai tanda kurung kurawal {})
+      let dosen = { nama: "baskara", matkul: "Metode penelitian" };
+      cetak(
+        `5. <b>Object</b>: Pak${dosen.nama}, Mengajar Mata Kuliah ${dosen.matkul} (Tipe:${typeof dosen})`,
+      );
+    </script>
+  </body>
+</html>

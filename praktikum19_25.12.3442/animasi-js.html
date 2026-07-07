@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simulasi Animasi JavaScript</title>
+    <style>
+      /* CSS untuk tata letak dan bentuk objek */
+      #area-animasi {
+        width: 100%;
+        height: 150px;
+        background-color: #f0f0f0;
+        position: relative;
+      }
+      #kotak {
+        width: 50px;
+        height: 50px;
+        background-color: red;
+        position: absolute;
+        left: 0px;
+        top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Contoh Animasi JavaScript & DOM</h2>
+    <div id="area-animasi">
+      <div id="kotak"></div>
+    </div>
+    <br />
+    <button onclick="mulaiAnimasi()">Jalankan Animasi</button>
+  </body>
+  <script>
+    // 1. Mengakses elemen HTML (DOM) yang akan dianimasikan
+    const kotak = document.getElementById("kotak");
+    let posisiX = 0; // Variabel penampung posisi awal
+
+    // 2. Fungsi untuk mengubah gaya (style) secara bertahap
+    function gerak() {
+      posisiX += 2; // Menambah posisi sebesar 2 pixel setiap frame
+      // Memanipulasi properti CSS 'left' melalui DOM
+      kotak.style.left = posisiX + "px";
+
+      // 3. Loop atau pemanggilan berulang
+      // menggunakan timer (requestAnimationFrame)
+      // Batasi gerakan agar berhenti di koordinat 400px
+      if (posisiX < 400) {
+        // Panggil kembali fungsi gerak() secara kontinu
+        requestAnimationFrame(gerak);
+      }
+    }
+    // Fungsi pemicu saat tombol diklik
+    function mulaiAnimasi() {
+      posisiX = 0; // Reset posisi ke awal
+      gerak(); // Jalankan siklus animasi
+    }
+  </script>
+</html>

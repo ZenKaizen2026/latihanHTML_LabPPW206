@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perulangan for </title>
+</head>
+<body>
+    <h2>Daftar Angka Genap (1-20)</h2>
+    <ul id="daftar-for"></ul>
+    <script>
+        let outputhtml = [];
+        for (let i = 1; i <= 20; i++) {
+            if (i % 2 === 0) {
+                outputhtml += "<li> angka" + i + "= bilangan genap <b></li>";
+            }
+        }
+        document.getElementById("daftar-for").innerHTML = outputhtml;
+    </script>
+</body>
+</html>
